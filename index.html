@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Panzzini Dark</title>
+
+<style>
+
+body{
+font-family:Arial;
+margin:0;
+background:#0f0f0f;
+color:white;
+}
+
+/* HEADER */
+
+header{
+background:#000;
+padding:20px;
+text-align:center;
+border-bottom:2px solid #00ff9d;
+}
+
+header h1{
+color:#00ff9d;
+}
+
+/* MENU */
+
+nav{
+background:#111;
+padding:12px;
+text-align:center;
+}
+
+nav a{
+color:white;
+margin:15px;
+text-decoration:none;
+font-weight:bold;
+}
+
+nav a:hover{
+color:#00ff9d;
+}
+
+/* LOGIN */
+
+.login{
+text-align:center;
+padding:30px;
+}
+
+.login input{
+padding:10px;
+margin:5px;
+border-radius:5px;
+border:none;
+}
+
+.login button{
+padding:10px 20px;
+background:#00ff9d;
+border:none;
+border-radius:5px;
+cursor:pointer;
+}
+
+/* PRODUTOS */
+
+.produtos{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+padding:20px;
+}
+
+.produto{
+background:#1a1a1a;
+border:1px solid #00ff9d;
+border-radius:10px;
+padding:20px;
+margin:15px;
+width:220px;
+text-align:center;
+}
+
+.produto img{
+width:100%;
+border-radius:10px;
+}
+
+.botao{
+background:#00ff9d;
+color:black;
+padding:10px;
+border:none;
+border-radius:5px;
+cursor:pointer;
+font-weight:bold;
+}
+
+.botao:hover{
+background:#00cc7a;
+}
+
+/* CARRINHO */
+
+.carrinho{
+text-align:center;
+padding:20px;
+background:#111;
+}
+
+.pix{
+text-align:center;
+padding:30px;
+}
+
+/* QR CODE */
+
+.qr{
+margin-top:20px;
+}
+
+/* FOOTER */
+
+footer{
+background:#000;
+padding:20px;
+text-align:center;
+margin-top:30px;
+}
+
+</style>
+
+<script>
+
+let carrinho = []
+
+function login(){
+
+let user = document.getElementById("user").value
+let pass = document.getElementById("pass").value
+
+if(user === "admin" && pass === "7504302506"){
+alert("Login realizado!")
+}else{
+alert("Usuário ou senha incorretos")
+}
+
+}
+
+function adicionar(produto,preco){
+
+carrinho.push(produto + " - " + preco)
+
+document.getElementById("lista").innerHTML = carrinho.join("<br>")
+
+document.getElementById("contador").innerText = carrinho.length
+
+}
+
+function pagarPix(){
+
+alert("Pagamento via PIX\n\nChave PIX:\npanzzinitldacorp@pix.com")
+
+}
+
+</script>
+
+</head>
+
+<body>
+
+<header>
+
+<h1>Panzzini Dark</h1>
+
+<p>Loja de produtos digitais</p>
+
+</header>
+
+<nav>
+
+<a href="#">Início</a>
+
+<a href="#">Produtos</a>
+
+<a href="#">Login</a>
+
+<a href="#">Carrinho (<span id="contador">0</span>)</a>
+
+</nav>
+
+<section class="login">
+
+<h2>Área de Login</h2>
+
+<input id="user" placeholder="Usuário">
+
+<input id="pass" type="password" placeholder="Senha">
+
+<br><br>
+
+<button onclick="login()">Entrar</button>
+
+</section>
+
+<section class="produtos">
+
+<div class="produto">
+
+<img src="https://via.placeholder.com/200">
+
+<h3>Bancos Editáveis</h3>
+
+<p>R$ 14,90</p>
+
+<p>⭐⭐⭐⭐⭐</p>
+
+<button class="botao" onclick="adicionar('Bancos Editáveis','R$14,90')">Adicionar</button>
+
+</div>
+
+<div class="produto">
+
+<img src="https://via.placeholder.com/200">
+
+<h3>Consulta de Dados</h3>
+
+<p>R$ 19,90</p>
+
+<p>⭐⭐⭐⭐</p>
+
+<button class="botao" onclick="adicionar('Consulta Dados','R$19,90')">Adicionar</button>
+
+</div>
+
+<div class="produto">
+
+<img src="https://via.placeholder.com/200">
+
+<h3>Painel 7</h3>
+
+<p>R$ 14,90</p>
+
+<p>⭐⭐⭐⭐⭐</p>
+
+<button class="botao" onclick="adicionar('Painel 7','R$14,90')">Adicionar</button>
+
+</div>
+
+</section>
+
+<section class="carrinho">
+
+<h2>Carrinho</h2>
+
+<p id="lista"></p>
+
+<br>
+
+<button class="botao" onclick="pagarPix()">Pagar com PIX</button>
+
+</section>
+
+<section class="pix">
+
+<h2>Pagamento PIX</h2>
+
+<p>Chave PIX</p>
+
+<h3 style="color:#00ff9d;">panzzinitldacorp@pix.com</h3>
+
+<div class="qr">
+
+<img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=panzzinitldacorp@pix.com">
+
+</div>
+
+</section>
+
+<footer>
+
+<p>© 2026 - Panzzini Ltda</p>
+
+</footer>
+
+</body>
+</html>
